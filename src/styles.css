@@ -2726,6 +2726,29 @@ button:not(:disabled):active {
     height: 160px;
   }
 }
+/* Keep the room form above the game details on short mobile screens. */
+@media (max-width: 760px) and (max-height: 900px) {
+  .hero {
+    padding-top: 16px;
+    gap: 16px;
+  }
+  .hero-copy {
+    display: contents;
+  }
+  .hero h1,
+  .hero-facts,
+  .category-peek {
+    margin: 0;
+  }
+  .entry-card {
+    grid-row: 3;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px), (max-height: 630px) {
+  .entry-art {
+    display: none;
+  }
+}
 @media (max-width: 520px) {
   .order-options li {
     padding: 8px;

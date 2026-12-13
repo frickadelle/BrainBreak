@@ -4,6 +4,7 @@ import {
   type Question,
   type WeekPackage,
 } from "../../shared/types";
+import { availableCategories } from "../game";
 import { extraGames } from "./extra-games";
 import { drawingQuestions } from "./drawing";
 import { knowledgeBank } from "./bank-knowledge";
@@ -787,14 +788,22 @@ const questions = Object.fromEntries(
   ]),
 ) as WeekPackage["questions"];
 
+export function packageTitle(questions: WeekPackage["questions"]) {
+  const count = availableCategories({ questions }).reduce(
+    (total, category) => total + questions[category].length,
+    0,
+  );
+  return t(
+    `Team-Challenge · ${count} Aufgaben`,
+    `Team Challenge · ${count} questions`,
+  );
+}
+
 export const packages: WeekPackage[] = [starter01, starter02].map(
   (starter) => ({
     ...starter,
     id: starter.id.replace("starter", "adaptive"),
-    title: t(
-      `Team-Challenge · ${Object.values(questions).flat().length} Aufgaben`,
-      `Team Challenge · ${Object.values(questions).flat().length} questions`,
-    ),
+    title: packageTitle(questions),
     questions,
   }),
 );

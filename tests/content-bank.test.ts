@@ -4,10 +4,22 @@ import { isPuzzleCategory } from "../shared/puzzles";
 import { validPuzzleQuestion } from "../worker/puzzles";
 import { readFileSync, existsSync } from "node:fs";
 import { wordleDictionary } from "../worker/content/bank-puzzles";
-import { packages } from "../worker/content";
+import { packages, packageTitle } from "../worker/content";
 import { matchesDrawingWord } from "../worker/game";
 
 describe("expanded bilingual content bank", () => {
+  it("counts only playable questions in both localized package titles", () => {
+    for (const { questions, title } of packages) {
+      expect(title.de).toBe("Team-Challenge · 630 Aufgaben");
+      expect(title.en).toBe("Team Challenge · 630 questions");
+      const partial = { ...questions, trivia: questions.trivia.slice(0, 5) };
+      expect(packageTitle(partial)).toEqual({
+        de: "Team-Challenge · 588 Aufgaben",
+        en: "Team Challenge · 588 questions",
+      });
+    }
+  });
+
   it("provides 42 unique questions per category with ten new medium and hard challenges", () => {
     const all = packages[0].questions;
     const ids = new Set<string>();

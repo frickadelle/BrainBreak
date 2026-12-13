@@ -230,7 +230,7 @@ export function voteCounts(state: RoomState): Record<GameMode, number> {
   return result;
 }
 export function availableCategories(
-  pack: WeekPackage,
+  pack: Pick<WeekPackage, "questions">,
   playerCount = 30,
 ): Category[] {
   return CATEGORIES.filter(
